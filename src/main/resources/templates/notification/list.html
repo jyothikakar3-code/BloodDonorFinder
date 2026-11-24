@@ -1,0 +1,7 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Notifications')}"></head>
+<body class="bg-light"><nav th:replace="~{fragments/layout :: navbar}"></nav><main class="container py-5" style="max-width: 880px;"><section class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+<h1 class="h3">Notifications</h1><p class="text-secondary">Unread notifications for your account.</p><div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+<article th:each="notification : ${notifications}" class="border rounded-3 p-3 mb-3"><div class="d-flex justify-content-between gap-3"><div><h2 class="h5" th:text="${notification.title}"></h2><p class="mb-1" th:text="${notification.message}"></p><small class="text-secondary" th:text="${notification.createdAt}"></small></div><form th:action="@{/notifications/{id}/read(id=${notification.id})}" method="post"><button class="btn btn-outline-danger btn-sm" type="submit">Mark read</button></form></div></article>
+<p th:if="${#lists.isEmpty(notifications)}" class="text-secondary mb-0">You have no unread notifications.</p>
+</section></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

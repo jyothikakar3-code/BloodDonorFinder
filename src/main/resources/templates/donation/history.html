@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Donation history')}"></head>
+<body class="bg-light"><nav th:replace="~{fragments/layout :: navbar}"></nav><main class="container py-5" style="max-width: 880px;"><section class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+<h1 class="h3">My donation history</h1><p class="text-secondary">Only your authenticated donor profile can access this history.</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>Date</th><th>Units</th><th>Notes</th></tr></thead><tbody><tr th:each="donation : ${donations}"><td th:text="${donation.donationDate}"></td><td th:text="${donation.unitsDonated}"></td><td th:text="${donation.notes}"></td></tr><tr th:if="${#lists.isEmpty(donations)}"><td colspan="3" class="text-secondary">No donations have been recorded for your profile.</td></tr></tbody></table></div>
+</section></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My donor profile')}"></head>
+<body class="bg-light"><nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-5" style="max-width: 760px;"><section class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+    <div class="d-flex justify-content-between align-items-start"><div><h1 class="h3">My donor profile</h1><p class="text-secondary mb-0" th:text="${profile.fullName}">Name</p></div><a class="btn btn-outline-danger" th:href="@{/donor/profile/edit}">Edit profile</a></div>
+    <dl class="row mt-4 mb-4"><dt class="col-sm-4">Blood group</dt><dd class="col-sm-8" th:text="${profile.bloodGroup}"></dd><dt class="col-sm-4">City</dt><dd class="col-sm-8" th:text="${profile.city}"></dd><dt class="col-sm-4">Availability</dt><dd class="col-sm-8" th:text="${profile.availabilityStatus}"></dd></dl>
+    <form th:action="@{/donor/profile/availability}" th:object="${availabilityRequest}" method="post" class="border-top pt-4"><label class="form-label" for="availabilityStatus">Update availability</label><div class="d-flex gap-2"><select id="availabilityStatus" class="form-select" th:field="*{availabilityStatus}"><option th:each="status : ${T(com.example.blooddonorfinder.entity.AvailabilityStatus).values()}" th:value="${status}" th:text="${status}"></option></select><button class="btn btn-danger text-nowrap" type="submit">Save</button></div></form>
+</section></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

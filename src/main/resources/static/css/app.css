@@ -1,0 +1,51 @@
+:root {
+    --brand-red: #b4232c;
+    --brand-red-dark: #8e1c23;
+}
+
+body {
+    color: #1f2937;
+}
+
+.text-danger {
+    color: var(--brand-red) !important;
+}
+
+.btn-danger {
+    background-color: var(--brand-red);
+    border-color: var(--brand-red);
+}
+
+.btn-danger:hover {
+    background-color: var(--brand-red-dark);
+    border-color: var(--brand-red-dark);
+}
+
+.btn-outline-danger {
+    color: var(--brand-red);
+    border-color: var(--brand-red);
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #fff 0%, #fff4f4 100%);
+}
+
+.hero-card {
+    border: 1px solid #f4d7d9;
+}
+
+.icon-circle {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fce8e9;
+    color: var(--brand-red);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.feature-card {
+    border: 1px solid #eef0f2;
+}

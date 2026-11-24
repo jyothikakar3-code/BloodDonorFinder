@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create donor profile')}"></head>
+<body class="bg-light"><nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-5" style="max-width: 620px;"><section class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+    <h1 class="h3">Become a donor</h1><p class="text-secondary">Add only the profile details needed for donor coordination.</p>
+    <form th:action="@{/donor/profile/create}" th:object="${profileRequest}" method="post">
+        <div class="mb-3"><label class="form-label" for="bloodGroup">Blood group</label><select id="bloodGroup" class="form-select" th:field="*{bloodGroup}"><option value="">Choose a group</option><option th:each="group : ${T(com.example.blooddonorfinder.entity.BloodGroup).values()}" th:value="${group}" th:text="${group}"></option></select><div class="text-danger small mt-1" th:errors="*{bloodGroup}"></div></div>
+        <div class="mb-4"><label class="form-label" for="city">City</label><input id="city" class="form-control" th:field="*{city}" autocomplete="address-level2"><div class="text-danger small mt-1" th:errors="*{city}"></div></div>
+        <button class="btn btn-danger" type="submit">Create donor profile</button>
+    </form>
+</section></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

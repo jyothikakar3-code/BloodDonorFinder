@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"><head th:replace="~{fragments/layout :: head('Available blood requests')}"></head>
+<body class="bg-light"><nav th:replace="~{fragments/layout :: navbar}"></nav><main class="container py-5"><section class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+<h1 class="h3">Available blood requests</h1><p class="text-secondary">Requester names, contact details, and private records are not displayed here.</p>
+<div th:if="${success}" class="alert alert-success" th:text="${success}"></div><div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+<article th:each="request : ${requests}" class="border rounded-3 p-4 mb-3"><div class="d-flex flex-wrap justify-content-between gap-2"><div><h2 class="h5 mb-1" th:text="${request.bloodGroup} + ' · ' + ${request.unitsRequired} + ' unit(s)'"></h2><p class="mb-1"><span class="badge text-bg-danger" th:text="${request.urgency}"></span> <span class="ms-2 text-secondary" th:text="'Needed by: ' + ${request.neededBy}"></span></p><p class="mb-0 text-secondary" th:text="${request.description}"></p></div></div>
+<form th:action="@{/donor/requests/{id}/respond(id=${request.id})}" method="post" class="row g-2 mt-3"><div class="col-md-8"><label class="visually-hidden" th:for="'message-' + ${request.id}">Message</label><input class="form-control" th:id="'message-' + ${request.id}" name="message" maxlength="500" placeholder="Optional coordination message"></div><div class="col-md-4 d-flex gap-2"><button class="btn btn-danger flex-fill" name="decision" value="ACCEPTED" type="submit">Accept</button><button class="btn btn-outline-secondary flex-fill" name="decision" value="DECLINED" type="submit">Decline</button></div></form></article>
+<p th:if="${#lists.isEmpty(requests)}" class="text-secondary mb-0">No active requests are currently available.</p>
+</section></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

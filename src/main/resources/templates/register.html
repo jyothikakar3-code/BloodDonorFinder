@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create account')}"></head>
+<body class="bg-light">
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-5" style="max-width: 620px;">
+    <section class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+        <h1 class="h3 mb-2">Create your account</h1>
+        <p class="text-secondary mb-4">Registration creates a standard user account. Roles are never chosen from this form.</p>
+        <form th:action="@{/register}" th:object="${registrationRequest}" method="post" novalidate>
+            <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger" role="alert">
+                <p class="mb-0" th:each="error : ${#fields.globalErrors()}" th:text="${error}">Registration error</p>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="fullName">Full name</label>
+                <input class="form-control" id="fullName" th:field="*{fullName}" autocomplete="name" required>
+                <div class="text-danger small mt-1" th:errors="*{fullName}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" id="email" th:field="*{email}" type="email" autocomplete="email" required>
+                <div class="text-danger small mt-1" th:errors="*{email}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="phone">Phone (optional)</label>
+                <input class="form-control" id="phone" th:field="*{phone}" type="tel" autocomplete="tel">
+                <div class="text-danger small mt-1" th:errors="*{phone}"></div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-control" id="password" th:field="*{password}" type="password" autocomplete="new-password" required>
+                <div class="form-text">Use 12 to 72 characters.</div>
+                <div class="text-danger small mt-1" th:errors="*{password}"></div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label" for="passwordConfirmation">Confirm password</label>
+                <input class="form-control" id="passwordConfirmation" th:field="*{passwordConfirmation}" type="password" autocomplete="new-password" required>
+                <div class="text-danger small mt-1" th:errors="*{passwordConfirmation}"></div>
+            </div>
+            <button class="btn btn-danger w-100" type="submit">Create account</button>
+        </form>
+        <p class="text-secondary small mt-4 mb-0">Already registered? <a th:href="@{/login}">Sign in</a>.</p>
+    </section>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

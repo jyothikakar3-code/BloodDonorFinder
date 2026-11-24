@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Find donors')}"></head>
+<body class="bg-light"><nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-5"><section class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+    <h1 class="h3">Find donors</h1><p class="text-secondary">Results show coordination details only; contact information remains private.</p>
+    <form th:action="@{/donors}" th:object="${criteria}" method="get" class="row g-3 align-items-end mb-4">
+        <div class="col-md-4"><label class="form-label" for="bloodGroup">Blood group</label><select class="form-select" id="bloodGroup" th:field="*{bloodGroup}"><option value="">Any group</option><option th:each="group : ${T(com.example.blooddonorfinder.entity.BloodGroup).values()}" th:value="${group}" th:text="${group}"></option></select></div>
+        <div class="col-md-3"><label class="form-label" for="availabilityStatus">Availability</label><select class="form-select" id="availabilityStatus" th:field="*{availabilityStatus}"><option value="">Any status</option><option th:each="status : ${T(com.example.blooddonorfinder.entity.AvailabilityStatus).values()}" th:value="${status}" th:text="${status}"></option></select></div>
+        <div class="col-md-3"><label class="form-label" for="city">City</label><input class="form-control" id="city" th:field="*{city}"><div class="text-danger small" th:errors="*{city}"></div></div>
+        <div class="col-md-2"><button class="btn btn-danger w-100" type="submit">Search</button></div>
+    </form>
+    <div th:if="${donors != null}" class="row g-3"><div class="col-md-6" th:each="donor : ${donors}"><article class="border rounded-3 p-3 h-100"><h2 class="h5" th:text="${donor.fullName}">Donor</h2><p class="mb-1"><span class="fw-semibold">Blood group:</span> <span th:text="${donor.bloodGroup}"></span></p><p class="mb-1"><span class="fw-semibold">City:</span> <span th:text="${donor.city}"></span></p><p class="mb-0"><span class="fw-semibold">Availability:</span> <span th:text="${donor.availabilityStatus}"></span></p></article></div><p th:if="${#lists.isEmpty(donors)}" class="text-secondary mb-0">No donors match these filters.</p></div>
+</section></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Edit donor profile')}"></head>
+<body class="bg-light"><nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container py-5" style="max-width: 620px;"><section class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+    <h1 class="h3">Edit donor profile</h1><p class="text-secondary">Account email changes require a separate secure workflow.</p>
+    <form th:action="@{/donor/profile/edit}" th:object="${profileRequest}" method="post">
+        <input type="hidden" th:field="*{email}"><div class="mb-3"><label class="form-label" for="fullName">Full name</label><input id="fullName" class="form-control" th:field="*{fullName}"><div class="text-danger small" th:errors="*{fullName}"></div></div>
+        <div class="mb-3"><label class="form-label">Email</label><input class="form-control" th:value="${profile.email}" readonly></div>
+        <div class="mb-3"><label class="form-label" for="phone">Phone</label><input id="phone" class="form-control" th:field="*{phone}"><div class="text-danger small" th:errors="*{phone}"></div></div>
+        <div class="mb-3"><label class="form-label" for="bloodGroup">Blood group</label><select id="bloodGroup" class="form-select" th:field="*{bloodGroup}"><option th:each="group : ${T(com.example.blooddonorfinder.entity.BloodGroup).values()}" th:value="${group}" th:text="${group}"></option></select><div class="text-danger small" th:errors="*{bloodGroup}"></div></div>
+        <div class="mb-4"><label class="form-label" for="city">City</label><input id="city" class="form-control" th:field="*{city}"><div class="text-danger small" th:errors="*{city}"></div></div><button class="btn btn-danger" type="submit">Save profile</button>
+    </form>
+</section></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>
