@@ -21,7 +21,7 @@ public class DonorSearchService {
     @Transactional(readOnly = true)
     public List<DonorSummaryResponse> search(DonorSearchRequest request) {
         DonorSearchRequest criteria = request == null ? new DonorSearchRequest(null, null, null) : request;
-        String city = criteria.city() == null || criteria.city().isBlank() ? null : criteria.city().trim();
+        String city = criteria.city() == null || criteria.city().isBlank() ? "" : criteria.city().trim();
         return donorRepository.search(criteria.bloodGroup(), criteria.availabilityStatus(), city)
             .stream()
             .map(this::toSummary)

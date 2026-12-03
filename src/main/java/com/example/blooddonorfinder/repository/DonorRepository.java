@@ -23,7 +23,7 @@ public interface DonorRepository extends JpaRepository<Donor, Long> {
         select d from Donor d
         where (:bloodGroup is null or d.bloodGroup = :bloodGroup)
           and (:availabilityStatus is null or d.availabilityStatus = :availabilityStatus)
-          and (:city is null or lower(d.city) = lower(:city))
+          and (:city = '' or lower(d.city) = lower(:city))
         order by d.id
         """)
     List<Donor> search(@Param("bloodGroup") BloodGroup bloodGroup,
