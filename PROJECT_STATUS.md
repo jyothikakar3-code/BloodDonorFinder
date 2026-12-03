@@ -1,19 +1,19 @@
 # Blood Donor Finder — Project Status
 
-**Updated:** 2026-11-23  
-**Phase:** Real MySQL Integration Verification (environment pending)
+**Updated:** 2026-12-03
+**Phase:** PostgreSQL deployment follow-up
 
 ## Summary
 
-The Blood Donor Finder is now a session-secured Spring MVC application with core donor workflows plus administrator, hospital-staff, audited donation, and report-moderation operations. Existing Java 25, Spring Boot 3.5.16, Flyway, MySQL configuration, authentication, and domain architecture remain intact.
+The Blood Donor Finder is now a session-secured Spring MVC application with core donor workflows plus administrator, hospital-staff, audited donation, and report-moderation operations. It uses Java 25, Spring Boot 3.5.16, Flyway, PostgreSQL runtime configuration, authentication, and the existing domain architecture.
 
-No live MySQL connection was performed. Phase 7 confirmed that this environment has no database credentials, no MySQL client, and no reachable MySQL listener on `localhost:3306`. Tests run against H2 in MySQL compatibility mode with Flyway V1–V3; an opt-in real-MySQL profile is documented.
+The deployed Render/Neon database has not been accessed from this workspace: no deployment URL or Neon credentials are present here. The production configuration uses `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` with the PostgreSQL JDBC driver and Flyway PostgreSQL support. Tests run against isolated H2 data with Flyway V1–V3, so they do not constitute a real Neon verification.
 
 ## Completed Work
 
 - Flyway-managed normalized data model with Hibernate schema validation.
 - BCrypt registration, session authentication, CSRF protection, and `USER`, `ADMIN`, and `HOSPITAL_STAFF` authorization.
-- Authenticated dashboard with only functional links to implemented features.
+- Authenticated dashboard distinguishes ordinary users from donors: users without a donor profile are guided to create one instead of being offered donor-only request and donation-history links.
 - Donor profile creation, view, update, and availability management derived from the current session user.
 - Authenticated donor search by blood group, availability, and city with privacy-safe summaries only.
 - Blood request creation, list, update, and cancellation for the authenticated requester.
@@ -63,24 +63,22 @@ The database schema is Flyway version 3. V3 adds account-state audit fields, the
 Executed with Java 25 and Maven 3.10.2:
 
 - Phase 6 adds `PhaseFiveEndToEndIntegrationTests`, a Spring Boot/H2/Flyway integration suite with real repositories, services, method security, MVC forms, and persisted audit data.
-- `mvn clean test -q` completed with 39 total tests: 38 passed, 0 failed, 0 errored, and 1 skipped (the opt-in real-MySQL test).
+- `mvn clean test -q` completed with 43 total tests: 42 passed, 0 failed, 0 errored, and 1 skipped (the legacy opt-in real-MySQL test).
 - Coverage includes one-time admin bootstrap, duplicate bootstrap denial, BCrypt bootstrap credentials, admin hospital/staff provisioning, CSRF rejection, hospital request isolation, status transitions, donation verification/audit, duplicate prevention, concurrent donation verification, report moderation, suspension, action history, and unauthorized-service denial.
 - The test suite continues to use isolated transactional data. The concurrent donation test intentionally runs outside the test transaction and verifies that two real service transactions persist only one donation.
-- Real MySQL remains opt-in through `MySqlIntegrationTests`; it is not claimed as verified here.
-- Phase 7 inspected the runtime/profile configuration and did not execute the MySQL test because the required environment and server were unavailable.
+- No real PostgreSQL/Neon test ran from this workspace because the required database endpoint and credentials were not supplied.
 - Existing context, persistence, service, and authentication tests continue to pass.
-- New MVC/integration coverage verifies donor profile creation and availability, authenticated search and contact privacy, request creation/cancellation/validation, cross-user request denial, donor response privacy, duplicate response prevention, cross-donor denial, recipient-scoped notification reads, and donation-history isolation.
+- New MVC/integration coverage verifies donor profile creation and availability, authenticated search and contact privacy, request creation/cancellation/validation, cross-user request denial, donor response privacy, duplicate response prevention, cross-donor denial, recipient-scoped notification reads, donation-history isolation, and the no-profile redirects for Donation History and Available Requests.
 - Focused tests also passed after each implementation stage.
 
-Mockito/Byte Buddy and explicit H2 dialect messages remain informational. MySQL connectivity has not been verified; see [`MYSQL_VERIFICATION.md`](MYSQL_VERIFICATION.md).
+Mockito/Byte Buddy and explicit H2 dialect messages remain informational. PostgreSQL/Neon connectivity has not been verified from this workspace.
 
 ## Remaining Work
 
 - Password reset and administrator account recovery.
 - A richer hospital-selection UI for request creation and staff coordination of accepted donors.
-- Email/SMS notification delivery, rate limiting, and a real MySQL verification run.
-- Real MySQL execution remains pending; the opt-in test currently verifies schema migration and account persistence only when a real server is supplied.
-- MySQL-specific rollback and concurrent-donation lock verification remain pending a supplied disposable MySQL instance.
+- Email/SMS notification delivery, rate limiting, and a real PostgreSQL/Neon verification run.
+- PostgreSQL-specific rollback and concurrent-donation lock verification remain pending a supplied disposable PostgreSQL/Neon database.
 - Browser-level tests for every validation-error rendering and user-facing content assertion can be expanded as the operational UI evolves.
 - Medical eligibility, blood compatibility, and crossmatching remain qualified-medical-professional decisions, not software matching outcomes.
 
@@ -90,5 +88,5 @@ Mockito/Byte Buddy and explicit H2 dialect messages remain informational. MySQL 
 - New services: administrator bootstrap, account administration, hospital management, and hospital operations
 - Updated donation and report services; updated security account loading
 - Controllers/templates for administrator bootstrap, admin user/staff/hospital/report operations, hospital staff dashboard, donation recording, and report submission
-- Opt-in MySQL profile, integration test, and verification instructions
+- Legacy opt-in MySQL profile, integration test, and verification instructions (not the current PostgreSQL deployment path)
 - Phase 6: `PhaseFiveEndToEndIntegrationTests` for operational E2E coverage

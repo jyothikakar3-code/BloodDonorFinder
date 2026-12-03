@@ -5,6 +5,7 @@ import com.example.blooddonorfinder.exception.DuplicateResourceException;
 import com.example.blooddonorfinder.exception.InvalidOperationException;
 import com.example.blooddonorfinder.service.BloodRequestService;
 import com.example.blooddonorfinder.service.RequestResponseService;
+import com.example.blooddonorfinder.service.DonorService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,15 +19,22 @@ public class RequestResponseController {
 
     private final BloodRequestService bloodRequestService;
     private final RequestResponseService responseService;
+    private final DonorService donorService;
 
     public RequestResponseController(BloodRequestService bloodRequestService,
-                                     RequestResponseService responseService) {
+                                     RequestResponseService responseService,
+                                     DonorService donorService) {
         this.bloodRequestService = bloodRequestService;
         this.responseService = responseService;
+        this.donorService = donorService;
     }
 
     @GetMapping("/donor/requests")
-    public String availableRequests(Model model) {
+    public String availableRequests(Model model, RedirectAttributes redirectAttributes) {
+        if (donorService.getOwnProfile().isEmpty()) {
+            redirectAttributes.addFlashAttribute("info", "Create your donor profile before viewing available requests.");
+            return "redirect:/donor/profile/create";
+        }
         model.addAttribute("requests", bloodRequestService.findAvailableForCurrentDonor());
         return "response/available-requests";
     }

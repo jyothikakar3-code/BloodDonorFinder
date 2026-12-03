@@ -78,12 +78,12 @@ The JPA entities use `@Enumerated(EnumType.STRING)` so values remain readable an
 
 ## Configuration and Migration Rules
 
-- Runtime MySQL credentials are supplied through `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables.
+- Runtime PostgreSQL credentials are supplied through `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. The Render/Neon deployment must provide these values externally; no production credentials are stored in the repository.
 - No password is hardcoded in application configuration. User passwords are BCrypt-hashed by the registration service before persistence.
 - Runtime schema management is Flyway-driven and Hibernate validation-only.
-- Tests use an in-memory H2 database in MySQL compatibility mode and execute the same Flyway migration.
-- The opt-in MySQL integration profile and [`MYSQL_VERIFICATION.md`](MYSQL_VERIFICATION.md) provide the exact real-MySQL verification procedure. Phase 7 confirmed that the required database variables, MySQL client, and reachable server are absent in this environment, so real MySQL has not run successfully here.
-- Phase 6 integration tests use the same Flyway V1–V3 schema in isolated H2 MySQL-compatibility databases. This validates mappings, constraints, transactional service paths, and audit persistence, but does not constitute real MySQL verification.
+- Tests use an in-memory H2 database in MySQL compatibility mode and execute the same Flyway migration; that compatibility setting is for tests only, not the deployed database engine.
+- The legacy opt-in MySQL integration profile and [`MYSQL_VERIFICATION.md`](MYSQL_VERIFICATION.md) remain from earlier work but are not the current PostgreSQL/Neon deployment path.
+- The integration tests use the same Flyway V1–V3 schema in isolated H2 databases. This validates mappings, constraints, transactional service paths, and audit persistence, but does not constitute real PostgreSQL/Neon verification.
 
 ## Object-Oriented Design Notes
 

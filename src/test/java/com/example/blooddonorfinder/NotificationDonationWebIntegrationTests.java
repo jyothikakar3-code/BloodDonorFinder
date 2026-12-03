@@ -81,6 +81,15 @@ class NotificationDonationWebIntegrationTests {
             .andExpect(content().string(org.hamcrest.Matchers.not(org.hamcrest.Matchers.containsString("Other history note"))));
     }
 
+    @Test
+    void userWithoutDonorProfileIsGuidedToProfileCreationInsteadOfReceivingJsonBadRequest() throws Exception {
+        User user = saveUser("no-history-profile@example.com");
+
+        mockMvc.perform(get("/donations").with(user(user.getEmail()).roles("USER")))
+            .andExpect(status().is3xxRedirection())
+            .andExpect(redirectedUrl("/donor/profile/create"));
+    }
+
     private User saveUser(String email) {
         return userRepository.save(new User("Workflow User", email, null,
             passwordEncoder.encode("secure-password-123"), UserRole.USER));

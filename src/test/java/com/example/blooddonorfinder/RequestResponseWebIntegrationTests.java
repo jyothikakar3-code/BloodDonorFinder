@@ -90,6 +90,15 @@ class RequestResponseWebIntegrationTests {
             .andExpect(status().isForbidden());
     }
 
+    @Test
+    void userWithoutDonorProfileIsGuidedToProfileCreationBeforeViewingAvailableRequests() throws Exception {
+        User user = saveUser("no-request-profile@example.com", "Not A Donor");
+
+        mockMvc.perform(get("/donor/requests").with(user(user.getEmail()).roles("USER")))
+            .andExpect(status().is3xxRedirection())
+            .andExpect(redirectedUrl("/donor/profile/create"));
+    }
+
     private User saveUser(String email, String fullName) {
         return userRepository.save(new User(fullName, email, null,
             passwordEncoder.encode("secure-password-123"), UserRole.USER));
